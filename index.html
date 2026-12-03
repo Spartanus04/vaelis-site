@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vaelis — An AI companion for adults</title>
+  <meta name="description" content="Vaelis is an unlaunched AI companion app for adults, with web, iOS, and Android. The codebase is available for acquisition.">
+  <meta name="robots" content="index,follow">
+  <link rel="icon" type="image/png" href="images/icon.png">
+  <style>
+    :root {
+      --paper: #f4efe6;
+      --paper-deep: #ebe4d8;
+      --card: #fffcf7;
+      --ink: #1c2420;
+      --ink-soft: #3d4a43;
+      --muted: #66736c;
+      --line: #d9d0c2;
+      --sage: #3f5c4e;
+      --sage-deep: #2c4238;
+      --gold: #b0894f;
+      --disclaimer-bg: #efe6d8;
+      --radius: 18px;
+      --shadow: 0 18px 40px rgba(28, 36, 32, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 500px at 10% -10%, #efe7d8 0%, transparent 60%),
+        radial-gradient(900px 400px at 100% 0%, #e7eee8 0%, transparent 55%),
+        var(--paper);
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      line-height: 1.6;
+    }
+
+    .wrap {
+      width: min(1080px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 28px 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: var(--sage-deep);
+    }
+
+    .wordmark {
+      font-size: 1.35rem;
+      letter-spacing: 0.02em;
+      font-weight: 600;
+    }
+
+    .badge {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sage-deep);
+      background: #e4eee8;
+      border: 1px solid #c9d9cf;
+      border-radius: 999px;
+      padding: 6px 11px;
+      white-space: nowrap;
+    }
+
+    .hero {
+      padding: 56px 0 28px;
+      max-width: 720px;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      line-height: 1.12;
+      font-weight: 600;
+      margin: 0 0 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .lede {
+      font-size: 1.15rem;
+      color: var(--ink-soft);
+      margin: 0 0 22px;
+    }
+
+    .hero-art {
+      margin: 8px 0 36px;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+      background: var(--sage-deep);
+    }
+
+    .hero-art img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .disclaimer {
+      background: var(--disclaimer-bg);
+      border: 1px solid #e0d3bf;
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      color: var(--ink-soft);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 0.95rem;
+    }
+
+    .status {
+      margin: 36px 0;
+      padding: 22px 24px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .status h2,
+    section h2 {
+      font-size: 1.35rem;
+      margin: 0 0 10px;
+    }
+
+    .status p,
+    section p {
+      margin: 0;
+      color: var(--ink-soft);
+    }
+
+    .features {
+      padding: 12px 0 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 18px 16px;
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 0.92rem;
+    }
+
+    .gallery {
+      padding: 28px 0 10px;
+    }
+
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    figure {
+      margin: 0;
+    }
+
+    figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 28px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      background: #ddd6ca;
+    }
+
+    figcaption {
+      margin-top: 8px;
+      text-align: center;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .stack {
+      margin: 28px 0;
+      padding: 18px 20px;
+      border-left: 3px solid var(--gold);
+      background: rgba(255, 252, 247, 0.7);
+    }
+
+    .stack p {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 0.98rem;
+    }
+
+    .acquire {
+      margin: 28px 0 48px;
+      padding: 28px;
+      border-radius: 22px;
+      background: var(--sage-deep);
+      color: #f6f1e8;
+    }
+
+    .acquire h2 {
+      margin: 0 0 8px;
+      color: #f6f1e8;
+    }
+
+    .acquire p {
+      margin: 0;
+      color: #dce6e0;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 22px 0 40px;
+      color: var(--muted);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 900px) {
+      .shots {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .shots figure:last-child {
+        grid-column: 1 / -1;
+        max-width: 260px;
+        margin-inline: auto;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .wrap { width: min(1080px, calc(100% - 28px)); }
+      header { padding-top: 20px; }
+      .hero { padding-top: 36px; }
+      .shots { grid-template-columns: 1fr 1fr; }
+      .badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#top">
+        <img src="images/icon.png" alt="Vaelis icon" onerror="this.style.display='none'">
+        <span class="wordmark">Vaelis</span>
+      </a>
+      <span class="badge">Available for acquisition</span>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <h1>An AI companion for adults.</h1>
+        <p class="lede">Vaelis is built for everyday conversation, reflection, mood check-ins, journaling, and small personal goals. It is an unlaunched codebase with web, iOS, and Android apps, now available for acquisition.</p>
+        <div class="disclaimer" role="note">
+          Vaelis is not a therapist, doctor, crisis service, or medical device. It is a supportive companion for ordinary daily life, and it is designed to say so in the product itself.
+        </div>
+      </section>
+
+      <div class="hero-art">
+        <img onerror="this.parentElement.style.display='none'" src="images/feature-graphic.png" alt="Vaelis feature graphic: a calm companion for reflection and everyday conversation">
+      </div>
+
+      <div class="status">
+        <h2>Where it stands</h2>
+        <p>Vaelis has not launched. It is not in the App Store or on Google Play, and this page does not represent a live product with users, downloads, or revenue. What is offered for sale is the source code and related project files for a working web app and native shells.</p>
+      </div>
+
+      <section class="features">
+        <h2>What’s in the product</h2>
+        <p>The app is written as a private, supportive chat companion, with optional tools around it.</p>
+        <div class="grid">
+          <article class="card">
+            <h3>Conversation &amp; reflection</h3>
+            <p>A chat companion meant for everyday talk and thoughtful reflection, written for adults.</p>
+          </article>
+          <article class="card">
+            <h3>Mood, journal &amp; goals</h3>
+            <p>Daily mood check-ins, a journal, and personal goals broken into small steps.</p>
+          </article>
+          <article class="card">
+            <h3>Optional memory</h3>
+            <p>Long-term memory is available only with the user’s consent, and can be reviewed or removed.</p>
+          </article>
+          <article class="card">
+            <h3>Daily Curated Picks</h3>
+            <p>Personalized daily recommendations, with a fuller experience in the paid Vaelis Plus tier.</p>
+          </article>
+          <article class="card">
+            <h3>Vaelis Plus</h3>
+            <p>A subscription is built into the codebase for people who want the expanded experience.</p>
+          </article>
+          <article class="card">
+            <h3>Web, iOS &amp; Android</h3>
+            <p>A web app plus native iOS and Android shells, so a buyer starts with all three surfaces.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="gallery">
+        <h2>Screenshots</h2>
+        <p>Store screenshots from the current app, showing the welcome screen, chat, Today, goals, and memory.</p>
+        <div class="shots">
+          <figure>
+            <img onerror="this.parentElement.style.display='none'" src="images/welcome.png" alt="Vaelis welcome screen">
+            <figcaption>Welcome</figcaption>
+          </figure>
+          <figure>
+            <img onerror="this.parentElement.style.display='none'" src="images/chat.png" alt="Vaelis conversation screen">
+            <figcaption>Chat</figcaption>
+          </figure>
+          <figure>
+            <img onerror="this.parentElement.style.display='none'" src="images/today.png" alt="Vaelis Today screen with daily check-in">
+            <figcaption>Today</figcaption>
+          </figure>
+          <figure>
+            <img onerror="this.parentElement.style.display='none'" src="images/goals.png" alt="Vaelis goals screen">
+            <figcaption>Goals</figcaption>
+          </figure>
+          <figure>
+            <img onerror="this.parentElement.style.display='none'" src="images/memory.png" alt="Vaelis memory screen">
+            <figcaption>Memory</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="stack">
+        <h2>Tech stack</h2>
+        <p>TypeScript monorepo with a Node/Express API, a React web app, and Capacitor shells for iOS and Android.</p>
+      </section>
+
+      <section class="acquire">
+        <h2>Interested in acquiring Vaelis?</h2>
+        <p>See the Flippa listing.</p>
+      </section>
+    </main>
+
+    <footer>
+      © 2026 Vaelis
+    </footer>
+  </div>
+</body>
+</html>
